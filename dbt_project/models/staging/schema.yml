@@ -1,0 +1,4 @@
+version: 2
+
+# TODO: Tài liệu hóa staging model và test uniqueness, not_null, relationship bắt buộc.
+models: []

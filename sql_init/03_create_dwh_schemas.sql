@@ -1,0 +1,2 @@
+-- TODO: Tạo các schema bronze, silver, gold và schema snapshot nếu cần trong meridian_dwh.
+-- TODO: Thiết lập owner và quyền mặc định sau khi chốt database role.

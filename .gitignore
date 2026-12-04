@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Environment
+.env
+
+# Data
+/data/*
+!/data/.gitkeep
+
+# dbt
+/dbt_project/logs/
+/dbt_project/target/
+/dbt_project/dbt_packages/
+
+# Airflow
+/logs/
+/airflow.cfg
+
+# Power BI
+*.pbix.tmp
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

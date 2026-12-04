@@ -1,0 +1,4 @@
+version: 2
+
+# TODO: Tài liệu hóa quan hệ fact/dimension và test riêng của từng mart.
+models: []

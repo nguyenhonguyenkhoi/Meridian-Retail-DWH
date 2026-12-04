@@ -1,0 +1,2 @@
+-- TODO: Tạo bảng gold.pipeline_audit_logs.
+-- TODO: Lưu dag_run_id, task_id, batch_id, số dòng, trạng thái test, bước lỗi và thông báo lỗi.

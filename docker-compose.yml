@@ -1,0 +1,7 @@
+# TODO: Khai báo PostgreSQL metadata, Airflow webserver và scheduler.
+# TODO: Mount ./dags, ./scripts và ./dbt_project vào container Airflow.
+# TODO: Cấu hình host.docker.internal để container truy cập PostgreSQL native trên host.
+
+services:
+  # TODO: Thêm các service tại đây.
+  {}
