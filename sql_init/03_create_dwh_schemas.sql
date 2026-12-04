@@ -1,2 +1,5 @@
--- TODO: Tạo các schema bronze, silver, gold và schema snapshot nếu cần trong meridian_dwh.
--- TODO: Thiết lập owner và quyền mặc định sau khi chốt database role.
+-- Chạy file này trong database meridian_dwh
+CREATE SCHEMA IF NOT EXISTS bronze;
+CREATE SCHEMA IF NOT EXISTS silver;
+CREATE SCHEMA IF NOT EXISTS gold;
+CREATE SCHEMA IF NOT EXISTS snapshots;
