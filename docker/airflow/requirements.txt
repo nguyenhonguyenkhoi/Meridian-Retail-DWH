@@ -1,0 +1,6 @@
+# TODO: Chốt version dependency production sau khi test local.
+pandas
+SQLAlchemy
+psycopg2-binary
+dbt-core
+dbt-postgres

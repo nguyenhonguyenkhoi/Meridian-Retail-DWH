@@ -1,0 +1,10 @@
+# TODO: Cấu hình metadata package Python và công cụ phát triển.
+[project]
+name = "meridian-retail-dwh"
+version = "0.1.0"
+description = "Meridian Retail ELT and pipeline observability project"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["scripts"]

@@ -1,0 +1,3 @@
+-- TODO: Tạo các bảng nguồn Olist trong meridian_source.
+-- TODO: Thêm source_loaded_at và source_batch_date cho quy trình nạp mô phỏng hàng ngày.
+-- TODO: Định nghĩa primary key và foreign key phù hợp cho quá trình seed.
