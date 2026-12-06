@@ -1,4 +1,9 @@
--- TODO: Tạo seller dimension trong Gold.
-select
-    null::bigint as seller_key
-where false
+{{ config(materialized='table') }}
+
+SELECT
+    MD5(seller_id) AS seller_key,
+    seller_id,
+    seller_zip_code_prefix,
+    seller_city,
+    seller_state
+FROM {{ ref('stg_sellers') }}

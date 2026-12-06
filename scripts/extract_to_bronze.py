@@ -133,8 +133,9 @@ def extract_table(
     dwh_engine: Engine,
     table_name: str,
     batch_date: date,
+    batch_id: str | None = None,
 ) -> int:
-    batch_id = f"orders_{batch_date.isoformat()}"
+    batch_id = batch_id or f"orders_{batch_date.isoformat()}"
     rows = read_source_rows(source_engine, table_name, batch_date)
 
     if not rows:
@@ -160,10 +161,17 @@ def extract_table(
             ({", ".join(f":{column}" for column in insert_columns)})
     """)
 
-    delete_statement = text("""
-        DELETE FROM bronze.{table_name}
-        WHERE _batch_id = :batch_id
-    """.format(table_name=table_name))
+    if table_name in STATIC_TABLES:
+        delete_statement = text("""
+            DELETE FROM bronze.{table_name}
+        """.format(table_name=table_name))
+        delete_params = {}
+    else:
+        delete_statement = text("""
+            DELETE FROM bronze.{table_name}
+            WHERE _batch_id = :batch_id
+        """.format(table_name=table_name))
+        delete_params = {"batch_id": batch_id}
 
     watermark_statement = text("""
         UPDATE bronze.etl_watermarks
@@ -176,10 +184,7 @@ def extract_table(
     """)
 
     with dwh_engine.begin() as connection:
-        connection.execute(
-            delete_statement,
-            {"batch_id": batch_id},
-        )
+        connection.execute(delete_statement, delete_params)
 
         connection.execute(insert_statement, rows)
 
@@ -194,20 +199,33 @@ def extract_table(
 
     return len(rows)
 
+def extract_static_tables(
+    source_engine: Engine,
+    dwh_engine: Engine,
+    batch_date: date,
+) -> dict[str, int]:
+    counts = {}
+
+    for table_name in STATIC_TABLES:
+        counts[table_name] = extract_table(
+            source_engine,
+            dwh_engine,
+            table_name,
+            batch_date,
+            batch_id="static_reference",
+        )
+
+    return counts
+
+
 def extract_batch(
     source_engine: Engine,
     dwh_engine: Engine,
     batch_date: date,
-    include_static: bool,
 ) -> dict[str, int]:
-    table_names = TRANSACTION_TABLES.copy()
-    
-    if include_static:
-        table_names.extend(STATIC_TABLES)
-        
     counts = {}
 
-    for table_name in table_names:
+    for table_name in TRANSACTION_TABLES:
         counts[table_name] = extract_table(
             source_engine,
             dwh_engine,
@@ -256,12 +274,25 @@ def main() -> None:
     dwh_engine = get_dwh_engine()
 
     try:
+        if args.include_static:
+            static_counts = extract_static_tables(
+                source_engine,
+                dwh_engine,
+                args.start_date,
+            )
+            print(
+                "Static snapshot: "
+                + ", ".join(
+                    f"{table_name}={row_count}"
+                    for table_name, row_count in static_counts.items()
+                )
+            )
+
         for batch_date in iterate_dates(args.start_date, end_date):
             counts = extract_batch(
                 source_engine,
                 dwh_engine,
                 batch_date,
-                args.include_static,
             )
 
             batch_id = f"orders_{batch_date.isoformat()}"
@@ -272,6 +303,9 @@ def main() -> None:
                     for table_name, row_count in counts.items()
                 )
             )
+    except KeyboardInterrupt:
+        print("\nĐã hủy static/batch extract. Transaction hiện tại đã rollback.")
+        raise SystemExit(130)
     finally:
         source_engine.dispose()
         dwh_engine.dispose()

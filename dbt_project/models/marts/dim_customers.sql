@@ -1,5 +1,25 @@
--- TODO: Tạo customer dimension từ dữ liệu customer đã chuẩn hóa.
--- TODO: Định nghĩa surrogate key, business key và cột hiệu lực SCD2 nếu dùng.
-select
-    null::bigint as customer_key
-where false
+{{ config(materialized='table') }}
+
+WITH ranked_customers AS (
+    SELECT
+        customer_id,
+        customer_unique_id,
+        customer_zip_code_prefix,
+        customer_city,
+        customer_state,
+        ROW_NUMBER() OVER (
+            PARTITION BY customer_unique_id
+            ORDER BY customer_id
+        ) AS customer_rank
+    FROM {{ ref('stg_customers') }}
+)
+
+SELECT
+    MD5(customer_unique_id) AS customer_key,
+    customer_unique_id,
+    customer_id,
+    customer_zip_code_prefix,
+    customer_city,
+    customer_state
+FROM ranked_customers
+WHERE customer_rank = 1

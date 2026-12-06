@@ -1,6 +1,6 @@
--- TODO: Trả về các dòng có price hoặc freight_value âm.
--- TODO: Thêm test cho key null và chuyển trạng thái không hợp lệ.
-
-select
-    null::bigint as violating_order_id
-where false
+SELECT order_item_key AS violating_order_item
+FROM {{ ref('fct_order_items') }}
+WHERE price IS NULL
+   OR freight_value IS NULL
+   OR price < 0
+   OR freight_value < 0

@@ -1,6 +1,19 @@
--- TODO: Làm sạch bảng bronze customers.
--- TODO: Dùng customer_unique_id làm customer business key.
--- TODO: Giữ customer_id làm mã khách hàng gắn với từng đơn hàng.
-select
-    null::text as customer_unique_id
-where false
+WITH source_customers AS (
+    SELECT *
+    FROM {{source('bronze', 'customers')}}
+)
+
+SELECT
+    NULLIF(TRIM(customer_id), '') AS customer_id,
+    NULLIF(TRIM(customer_unique_id), '') AS customer_unique_id,
+    NULLIF(TRIM(customer_zip_code_prefix), '') AS customer_zip_code_prefix,
+    NULLIF(TRIM(customer_city), '') AS customer_city,
+    NULLIF(UPPER(TRIM(customer_state)), '') AS customer_state,
+
+    source_loaded_at,
+    source_batch_date,
+    _batch_id,
+    _ingested_at,
+    _source_table
+FROM source_customers
+

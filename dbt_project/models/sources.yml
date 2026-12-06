@@ -1,10 +1,16 @@
 version: 2
 
-# TODO: Thêm source cho toàn bộ bảng Bronze kèm freshness rule.
 sources:
   - name: bronze
     database: meridian_dwh
     schema: bronze
     tables:
-      # TODO: Khai báo orders, order_items, customers, products và category translation.
-      []
+      - name: customers
+      - name: sellers
+      - name: products
+      - name: category_translation
+      - name: orders
+      - name: order_items
+      - name: order_payments
+      - name: order_reviews
+      - name: geolocation
