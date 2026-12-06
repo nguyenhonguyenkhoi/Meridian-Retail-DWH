@@ -1,6 +1,12 @@
--- TODO: Trả về các dòng có thời điểm giao trước thời điểm duyệt hoặc mua.
--- TODO: Không áp dụng quy tắc giao hàng cho đơn bị hủy hoặc chưa hoàn tất.
-
-select
-    null::text as violating_order_id
-where false
+SELECT order_id AS violating_order_id
+FROM {{ ref('fct_orders') }}
+WHERE order_status NOT IN ('canceled', 'unavailable')
+  AND (
+      (order_approved_at IS NOT NULL
+       AND order_purchase_timestamp IS NOT NULL
+       AND order_approved_at < order_purchase_timestamp)
+      OR
+      (order_delivered_customer_date IS NOT NULL
+       AND order_purchase_timestamp IS NOT NULL
+       AND order_delivered_customer_date < order_purchase_timestamp)
+  )

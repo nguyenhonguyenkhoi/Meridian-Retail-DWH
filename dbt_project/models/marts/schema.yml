@@ -1,4 +1,178 @@
 version: 2
 
-# TODO: Tài liệu hóa quan hệ fact/dimension và test riêng của từng mart.
-models: []
+models:
+  - name: dim_customers
+    description: "Customer dimension deduplicated by customer_unique_id"
+    columns:
+      - name: customer_key
+        description: "Surrogate key for customer"
+        tests:
+          - not_null
+          - unique
+      - name: customer_unique_id
+        description: "Natural customer identifier"
+        tests:
+          - not_null
+          - unique
+
+  - name: dim_sellers
+    description: "Seller dimension"
+    columns:
+      - name: seller_key
+        description: "Surrogate key for seller"
+        tests:
+          - not_null
+          - unique
+      - name: seller_id
+        description: "Natural seller identifier"
+        tests:
+          - not_null
+          - unique
+
+  - name: dim_products
+    description: "Product dimension"
+    columns:
+      - name: product_key
+        description: "Surrogate key for product"
+        tests:
+          - not_null
+          - unique
+      - name: product_id
+        description: "Natural product identifier"
+        tests:
+          - not_null
+          - unique
+
+  - name: dim_date
+    description: "Date dimension for order activity"
+    columns:
+      - name: date_key
+        description: "Surrogate date key in YYYYMMDD format"
+        tests:
+          - not_null
+          - unique
+      - name: full_date
+        description: "Calendar date"
+        tests:
+          - not_null
+          - unique
+
+  - name: fct_orders
+    description: "Order-level fact table"
+    columns:
+      - name: order_key
+        description: "Surrogate key for order"
+        tests:
+          - not_null
+          - unique
+      - name: order_id
+        description: "Natural order identifier"
+        tests:
+          - not_null
+          - unique
+      - name: customer_key
+        description: "Customer dimension key"
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_key
+      - name: date_key
+        description: "Date dimension key"
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+  - name: fct_order_items
+    description: "Order-item-level fact table"
+    columns:
+      - name: order_item_key
+        description: "Surrogate key for order item"
+        tests:
+          - not_null
+          - unique
+      - name: order_key
+        description: "Surrogate key for parent order"
+        tests:
+          - not_null
+      - name: customer_key
+        description: "Customer dimension key"
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_key
+      - name: seller_key
+        description: "Seller dimension key"
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_sellers')
+                field: seller_key
+      - name: product_key
+        description: "Product dimension key"
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: product_key
+      - name: date_key
+        description: "Date dimension key"
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+  - name: mart_sales_performance
+    description: "Aggregated sales performance by month, category, seller, and seller state"
+    columns:
+      - name: year_month
+        description: "Month of sales activity"
+        tests:
+          - not_null
+      - name: product_category
+        description: "English product category"
+        tests:
+          - not_null
+      - name: seller_id
+        description: "Seller identifier"
+        tests:
+          - not_null
+      - name: order_count
+        description: "Distinct order count"
+        tests:
+          - not_null
+      - name: gross_revenue
+        description: "Gross item and freight revenue"
+        tests:
+          - not_null
+
+  - name: mart_delivery_sla
+    description: "Order-level delivery performance and SLA classification"
+    columns:
+      - name: order_key
+        description: "Surrogate key for order"
+        tests:
+          - not_null
+          - unique
+      - name: order_id
+        description: "Natural order identifier"
+        tests:
+          - not_null
+          - unique
+      - name: delivery_status
+        description: "SLA delivery classification"
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['On time', 'Late', 'Not delivered', 'Unknown']

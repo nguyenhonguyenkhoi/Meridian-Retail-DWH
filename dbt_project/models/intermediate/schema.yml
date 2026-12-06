@@ -1,4 +1,50 @@
 version: 2
 
-# TODO: Tài liệu hóa phép join trung gian và test logic nghiệp vụ.
-models: []
+models:
+  - name: int_orders_enriched
+    description: "Order đã join customer và các metric item, payment, review."
+    columns:
+      - name: order_id
+        description: "Khóa duy nhất của từng đơn hàng."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        data_tests:
+          - not_null
+
+      - name: item_count
+        data_tests:
+          - not_null
+
+      - name: gross_order_value
+        data_tests:
+          - not_null
+
+  - name: int_order_items_enriched
+    description: "Order item đã join order, product và seller."
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+
+      - name: order_item_id
+        data_tests:
+          - not_null
+
+      - name: product_id
+        data_tests:
+          - not_null
+
+      - name: seller_id
+        data_tests:
+          - not_null
+
+      - name: price
+        data_tests:
+          - not_null
+
+      - name: freight_value
+        data_tests:
+          - not_null
