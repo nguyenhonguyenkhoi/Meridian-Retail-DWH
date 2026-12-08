@@ -1,3 +1,3 @@
 # Analyses
 
-TODO: Thêm truy vấn SQL phân tích ad hoc cho reconciliation, lineage và delivery SLA.
+Ad hoc analysis queries can be placed here for reconciliation, lineage and delivery SLA reporting.

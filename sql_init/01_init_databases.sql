@@ -1,7 +1,4 @@
--- TODO: Chạy script này trong database quản trị postgres.
+-- Run this script as a PostgreSQL administrator.
 CREATE DATABASE meridian_source;
 CREATE DATABASE meridian_dwh;
-
-
-
 

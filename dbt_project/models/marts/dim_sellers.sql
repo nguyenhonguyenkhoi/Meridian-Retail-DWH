@@ -6,4 +6,5 @@ SELECT
     seller_zip_code_prefix,
     seller_city,
     seller_state
-FROM {{ ref('stg_sellers') }}
+FROM {{ ref('snapshot_sellers') }}
+WHERE dbt_valid_to IS NULL
