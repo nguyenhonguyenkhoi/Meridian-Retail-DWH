@@ -1,5 +1,5 @@
 # Seeds
 
-TODO: Chỉ dùng thư mục này cho dữ liệu tham chiếu tĩnh hoặc category translation nếu chọn dbt seed.
+Static reference CSV files can be managed here with dbt seed if needed.
 
-CSV nguồn Olist thường nên nằm trong `data/` và được nạp bằng script Python.
+The current Olist source data is loaded by Python scripts from `data/` and extracted into Bronze by `scripts/extract_to_bronze.py`.

@@ -1,7 +1,71 @@
-# TODO: Khai báo PostgreSQL metadata, Airflow webserver và scheduler.
-# TODO: Mount ./dags, ./scripts và ./dbt_project vào container Airflow.
-# TODO: Cấu hình host.docker.internal để container truy cập PostgreSQL native trên host.
+x-airflow-common: &airflow-common
+  image: meridian-airflow:local
+  environment:
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+    AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW__CORE__FERNET_KEY:-}
+    AIRFLOW__WEBSERVER__SECRET_KEY: ${AIRFLOW__WEBSERVER__SECRET_KEY:-meridian-local-secret}
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres-airflow/airflow
+    POSTGRES_HOST: host.docker.internal
+    POSTGRES_PORT: ${POSTGRES_PORT:-5432}
+    POSTGRES_USER: ${POSTGRES_USER:-postgres}
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+    MERIDIAN_SOURCE_DB: ${MERIDIAN_SOURCE_DB:-meridian_source}
+    MERIDIAN_DWH_DB: ${MERIDIAN_DWH_DB:-meridian_dwh}
+  volumes:
+    - ./dags:/opt/airflow/dags
+    - ./scripts:/opt/airflow/scripts
+    - ./dbt_project:/opt/airflow/dbt_project
+    - ./logs:/opt/airflow/logs
+    - ./.env:/opt/airflow/.env:ro
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+  depends_on:
+    postgres-airflow:
+      condition: service_healthy
 
 services:
-  # TODO: Thêm các service tại đây.
-  {}
+  postgres-airflow:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    volumes:
+      - airflow_metadata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U airflow -d airflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  airflow-init:
+    <<: *airflow-common
+    entrypoint: /bin/bash
+    command:
+      - -c
+      - |
+        airflow db migrate
+        airflow users create \
+          --username admin \
+          --firstname Meridian \
+          --lastname Admin \
+          --role Admin \
+          --email admin@example.com \
+          --password admin
+    restart: "no"
+
+  airflow-webserver:
+    <<: *airflow-common
+    command: webserver
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+  airflow-scheduler:
+    <<: *airflow-common
+    command: scheduler
+    restart: unless-stopped
+
+volumes:
+  airflow_metadata:

@@ -1,2 +1,1 @@
-# TODO: Đặt các file CSV Olist tải từ Kaggle vào thư mục này.
-# Thư mục này bị Git bỏ qua, trừ file placeholder này.
+# Olist CSV files are downloaded locally and ignored by Git.

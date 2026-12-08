@@ -1,5 +1,7 @@
-# TODO: Chốt version Apache Airflow phù hợp với toàn bộ project.
-# TODO: Cài dbt-postgres và dependency Python của project.
 FROM apache/airflow:2.9.3-python3.11
 
 USER airflow
+
+COPY --chown=airflow:root requirements.txt /tmp/requirements.txt
+
+RUN pip install --no-cache-dir -r /tmp/requirements.txt

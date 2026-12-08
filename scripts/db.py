@@ -1,9 +1,10 @@
 import os
 from pathlib import Path
 from typing import Literal
+from urllib.parse import quote_plus
 
 from dotenv import load_dotenv
-from sqlalchemy import URL, create_engine, text
+from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Engine
 
 
@@ -36,13 +37,13 @@ def get_engine(database:DatabaseTarget ) -> Engine:
     except ValueError as exc:
         raise ValueError("POSTGRES_PORT phải mang giá trị nguyên mới hợp lệ") from exc
     
-    url = URL.create(
-        drivername="postgresql+psycopg2",
-        username=get_required_env("POSTGRES_USER"),
-        password=get_required_env("POSTGRES_PASSWORD"),
-        host=get_required_env("POSTGRES_HOST"),
-        port=port,
-        database=database_name
+    username = quote_plus(get_required_env("POSTGRES_USER"))
+    password = quote_plus(get_required_env("POSTGRES_PASSWORD"))
+    host = get_required_env("POSTGRES_HOST")
+
+    url = (
+        f"postgresql+psycopg2://{username}:{password}"
+        f"@{host}:{port}/{database_name}"
     )
     
     return create_engine(

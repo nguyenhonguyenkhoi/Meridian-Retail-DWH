@@ -1,10 +1,10 @@
 # Meridian Retail DWH
 
-Kho khung cấu trúc cho đồ án ELT bán lẻ end-to-end sử dụng Native PostgreSQL, Apache Airflow, dbt Core, Docker và Power BI.
+Meridian Retail DWH là đồ án ELT end-to-end mô phỏng dữ liệu bán lẻ bằng Native PostgreSQL, Python, dbt Core, Apache Airflow, Docker và Power BI.
 
 ## Trạng thái dự án
 
-Repository hiện ở giai đoạn khung scaffolding và đang chuẩn bị triển khai. Các thư mục và file dưới đây đã tạo sẵn cấu trúc phát triển, nhưng chưa có logic nghiệp vụ thực tế.
+Pipeline Bronze-Silver-Gold, snapshots, Airflow orchestration và data quality tests đã được triển khai. Power BI là phần dashboard cuối cùng cần hoàn thiện.
 
 ## Kiến trúc
 
@@ -46,27 +46,28 @@ Airflow coordinates tasks and writes pipeline telemetry to gold.pipeline_audit_l
 - Job incremental/re-run phải idempotent và hỗ trợ backfill.
 - Khi Silver test thất bại, pipeline dừng trước khi build Gold; reconciliation và Gold test xác định dữ liệu có thể xuất bản hay không.
 
-## Mốc phát triển đầu tiên
+## Trạng thái triển khai
 
-1. Khởi tạo database PostgreSQL và các bảng nguồn.
-2. Cấu hình Docker và kết nối từ container tới database native trên host.
-3. Thêm nạp seed và mô phỏng dữ liệu batch hàng ngày.
-4. Triển khai extract vào Bronze kèm metadata batch.
-5. Triển khai model và test dbt cho Silver/SCD2/Gold.
-6. Triển khai Airflow DAG và pipeline audit log.
-7. Xây dashboard Power BI và chụp ảnh bằng chứng.
+1. PostgreSQL source và DWH đã được khởi tạo.
+2. Bronze extract, batch metadata và reconciliation đã hoạt động.
+3. dbt staging, intermediate, dimensions, facts và marts đã build/test.
+4. Customer, product và seller snapshots triển khai SCD2.
+5. Docker và Airflow điều phối toàn pipeline ELT.
+6. Pipeline audit được ghi vào `gold.pipeline_audit_logs`.
+7. Power BI dashboard là phần triển khai cuối cùng.
 
 ## Cấu hình môi trường local
 
-Trước khi triển khai:
+1. Sao chép `.env.example` thành `.env` và điền password PostgreSQL local.
+2. Kiểm tra database `meridian_source` và `meridian_dwh` trong PostgreSQL.
+3. Tải dataset Olist vào `data/` nếu cần nạp source mới.
+4. Chạy `make setup` hoặc cài dependency thủ công.
+5. Chạy `make dbt-build` để build và test dbt.
+6. Chạy `make airflow-up` để khởi động Docker Compose và mở `http://localhost:8080`.
 
-1. Sao chép `.env.example` thành `.env` và điền thông tin đăng nhập local thật.
-2. Khởi động hoặc kiểm tra kết nối Native PostgreSQL và DBeaver.
-3. Tải dataset Olist vào thư mục `data/`.
-4. Chạy các SQL initialization scripts.
-5. Hoàn thiện cấu hình service trong Docker Compose.
-6. Hoàn thiện dbt `profiles.yml` và các model.
+## Quy tắc repository
 
-## Quy tắc file
-
-Phần lớn file code/config trong nhánh này là scaffolding có chủ đích. Mỗi file chứa ghi chú TODO mô tả công việc cần viết tiếp. Repository sử dụng nhánh `demo` để lập trình và cập nhật tài liệu; nhánh `main` giữ làm baseline.
+- Không lưu password thật, secret hoặc dữ liệu CSV nguồn trong Git.
+- Cấu hình local được giữ trong `.env`, còn `.env.example` chỉ chứa tên biến và giá trị mẫu.
+- Chạy test Python trước khi gửi thay đổi và chạy dbt build trước khi xuất bản dữ liệu Gold.
+- Bằng chứng vận hành được lưu trong `docs/screenshots/`.
