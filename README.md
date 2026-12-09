@@ -4,7 +4,7 @@ Meridian Retail DWH là đồ án ELT end-to-end mô phỏng dữ liệu bán l�
 
 ## Trạng thái dự án
 
-Pipeline Bronze-Silver-Gold, snapshots, Airflow orchestration và data quality tests đã được triển khai. Power BI là phần dashboard cuối cùng cần hoàn thiện.
+Pipeline Bronze-Silver-Gold, snapshots, Airflow orchestration, data quality tests và dashboard Power BI đã được triển khai.
 
 ## Kiến trúc
 
@@ -54,7 +54,7 @@ Airflow coordinates tasks and writes pipeline telemetry to gold.pipeline_audit_l
 4. Customer, product và seller snapshots triển khai SCD2.
 5. Docker và Airflow điều phối toàn pipeline ELT.
 6. Pipeline audit được ghi vào `gold.pipeline_audit_logs`.
-7. Power BI dashboard là phần triển khai cuối cùng.
+7. Power BI dashboard gồm hai trang Sales và Delivery SLA, đã lưu file và ảnh chụp trong `bi_dashboard/`.
 
 ## Cấu hình môi trường local
 
@@ -64,6 +64,12 @@ Airflow coordinates tasks and writes pipeline telemetry to gold.pipeline_audit_l
 4. Chạy `make setup` hoặc cài dependency thủ công.
 5. Chạy `make dbt-build` để build và test dbt.
 6. Chạy `make airflow-up` để khởi động Docker Compose và mở `http://localhost:8080`.
+
+## Power BI
+
+- File dashboard: [`bi_dashboard/bi_dashboard.pbix`](bi_dashboard/bi_dashboard.pbix).
+- Ảnh trang Sales và Delivery SLA: `bi_dashboard/screenshots/`.
+- Kết nối Power BI Desktop tới PostgreSQL `localhost:5432`, database `meridian_dwh`, rồi import các bảng Gold.
 
 ## Quy tắc repository
 

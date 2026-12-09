@@ -19,22 +19,19 @@
 
 ## Trang Sales
 
-- KPI: total gross revenue, order count, item count, average item price.
-- Đường xu hướng revenue theo `year_month`.
-- Product category và seller state làm drill-down.
-- Bảng top seller và top category theo gross revenue.
-- Slicer: year, quarter, month, category, seller state.
+- KPI: tổng doanh thu và tổng số đơn hàng.
+- Đường xu hướng doanh thu theo tháng.
+- Doanh thu theo danh mục sản phẩm.
+- Top 10 seller theo doanh thu.
+- Slicer: năm, seller state và danh mục sản phẩm.
 
 ## Trang Delivery SLA
 
-- KPI: delivered orders, on-time rate, average delivery days, late orders.
-- Phân bố `delivery_status` và `delivery_variance_days`.
-- Delivery days theo customer state và month.
-- Chi tiết từng order với estimated/delivered date.
-- Slicer: year, month, order status, delivery status, customer state.
+- KPI: số ngày giao trung bình.
+- Donut phân bổ đơn hàng theo `delivery_status`.
+- Thời gian giao trung bình theo `customer_state`.
+- Slicer: tháng/năm và bang khách hàng.
 
 ## Trạng thái triển khai
 
-Power BI Desktop chưa được cài trong môi trường hiện tại nên file `.pbix` và ảnh dashboard cần hoàn thiện trên máy Windows có Power BI Desktop.
-
-Sau khi hoàn thiện, lưu file `meridian_retail_analytics.pbix` vào thư mục này và thêm ảnh dashboard vào `bi_dashboard/screenshots/`.
+Dashboard đã hoàn thiện và được lưu tại [`bi_dashboard.pbix`](bi_dashboard.pbix). Ảnh chụp hai trang nằm trong `screenshots/`.
