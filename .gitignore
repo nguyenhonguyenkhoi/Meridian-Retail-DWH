@@ -10,6 +10,15 @@ venv/
 # Data
 /data/*
 !/data/.gitkeep
+!/data/olist_customers_dataset.csv
+!/data/olist_geolocation_dataset.csv
+!/data/olist_order_items_dataset.csv
+!/data/olist_order_payments_dataset.csv
+!/data/olist_order_reviews_dataset.csv
+!/data/olist_orders_dataset.csv
+!/data/olist_products_dataset.csv
+!/data/olist_sellers_dataset.csv
+!/data/product_category_name_translation.csv
 
 # dbt
 /dbt_project/logs/
@@ -25,6 +34,8 @@ venv/
 
 # Editors and OS
 .vscode/
+!.vscode/
+!.vscode/settings.json
 .idea/
 .DS_Store
 Thumbs.db

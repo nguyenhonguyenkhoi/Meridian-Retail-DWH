@@ -48,6 +48,16 @@ Meridian-Retail-DWH/
 │       └── Delivery SLA.png
 ├── dags/
 │   └── meridian_daily_elt_dag.py      # Seven-task daily ELT DAG
+├── data/                              # Olist input CSVs used to seed source tables
+│   ├── olist_customers_dataset.csv
+│   ├── olist_geolocation_dataset.csv
+│   ├── olist_order_items_dataset.csv
+│   ├── olist_order_payments_dataset.csv
+│   ├── olist_order_reviews_dataset.csv
+│   ├── olist_orders_dataset.csv
+│   ├── olist_products_dataset.csv
+│   ├── olist_sellers_dataset.csv
+│   └── product_category_name_translation.csv
 ├── dbt_project/
 │   ├── analyses/
 │   ├── macros/
@@ -88,13 +98,15 @@ Meridian-Retail-DWH/
 │   └── test_scaffold.py                 # Python unit tests
 ├── .env.example                         # Safe local configuration template
 ├── .gitignore
+├── .vscode/
+│   └── settings.json                    # Workspace Python environment settings
 ├── docker-compose.yml                   # Airflow services and metadata DB
 ├── Makefile                             # Common local commands
 ├── pyproject.toml                       # Python project and pytest config
 └── README.md
 ```
 
-Local-only or generated paths are intentionally absent from the tree: `.env`, downloaded CSV files under `data/`, Airflow `logs/`, and dbt `target/`/`logs/`/`dbt_packages/`.
+`.env` is intentionally excluded from Git. Airflow logs, Python caches, pytest cache and dbt `target/`/`logs/`/`dbt_packages/` are generated at runtime and remain ignored; the source CSVs and workspace settings shown above are included.
 
 ## Data flow và grain
 
@@ -132,7 +144,7 @@ DAG có lịch `50 22 * * *` theo UTC, `catchup=False`, tối đa một active r
 - PostgreSQL chạy trên host với quyền tạo database/schema và hai database `meridian_source`, `meridian_dwh`.
 - Docker Desktop/Compose nếu muốn chạy Airflow.
 - Power BI Desktop nếu muốn mở hoặc refresh report.
-- Olist CSV/source tables nếu muốn tái tạo dữ liệu từ đầu. Dữ liệu CSV không được commit trong repository.
+- Olist CSV đầu vào đã được lưu trong `data/`; cần nạp chúng vào source tables trước khi chạy pipeline.
 
 ### 1. Cấu hình secrets local
 
@@ -150,7 +162,7 @@ psql -h localhost -U postgres -d meridian_dwh -f sql_init/04_create_audit_tables
 psql -h localhost -U postgres -d meridian_dwh -f sql_init/05_create_bronze_tables.sql
 ```
 
-Các file SQL tạo database/schema/table, **không nạp dữ liệu CSV**. `scripts/seed_initial_data.py` hiện là reference stub, không phải loader Olist hoàn chỉnh. Trước khi chạy pipeline, cần nạp dữ liệu vào các source tables theo DDL ở `02_create_source_tables.sql` và bảo đảm giao dịch có `source_batch_date`, `source_loaded_at`. Nếu không có source rows, extraction/reconciliation không tạo ra dữ liệu phân tích.
+Các file SQL tạo database/schema/table, **không tự nạp CSV vào PostgreSQL**. CSV đầu vào đã có trong `data/`, nhưng `scripts/seed_initial_data.py` hiện là reference stub, không phải loader Olist hoàn chỉnh. Cần import dữ liệu vào các source tables theo DDL ở `02_create_source_tables.sql` và bảo đảm giao dịch có `source_batch_date`, `source_loaded_at`. Nếu không có source rows, extraction/reconciliation không tạo ra dữ liệu phân tích.
 
 ### 3. Cài Python dependencies
 
@@ -232,7 +244,7 @@ LIMIT 20;
 ## Bảo mật và dữ liệu
 
 - `.env` chứa credentials local và được `.gitignore` loại khỏi Git; chỉ commit `.env.example` với giá trị mẫu.
-- Dataset CSV trong `data/` không được commit. Người chạy cần tự cung cấp dữ liệu phù hợp với source schema.
+- Các CSV Olist trong `data/` được commit cùng project; credentials và `.env` thì không.
 - Airflow local credentials trong Compose chỉ dành cho máy cá nhân. Không dùng default secret/password khi triển khai môi trường chia sẻ hoặc production.
 
 ## Power BI
