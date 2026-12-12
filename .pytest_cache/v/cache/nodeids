@@ -1,0 +1,10 @@
+[
+  "tests/test_scaffold.py::test_extract_parse_date_accepts_iso_format",
+  "tests/test_scaffold.py::test_get_engine_builds_postgres_url",
+  "tests/test_scaffold.py::test_iterate_dates_is_inclusive",
+  "tests/test_scaffold.py::test_parse_date_accepts_iso_format",
+  "tests/test_scaffold.py::test_parse_date_rejects_invalid_format",
+  "tests/test_scaffold.py::test_reconcile_batch_returns_failed_when_counts_mismatch",
+  "tests/test_scaffold.py::test_reconcile_batch_returns_passed_when_counts_match",
+  "tests/test_scaffold.py::test_simulation_parse_date_accepts_iso_format"
+]

@@ -1,0 +1,10 @@
+[2026-12-07T17:43:41.404+0000] {task_command.py:426} INFO - Running <TaskInstance: meridian_daily_elt.log_pipeline_success manual__2018-10-01T00:00:00+00:00 [success]> on host ca527bcf1ef1
+[2026-12-07T17:43:41.758+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='meridian_retail' AIRFLOW_CTX_DAG_ID='meridian_daily_elt' AIRFLOW_CTX_TASK_ID='log_pipeline_success' AIRFLOW_CTX_EXECUTION_DATE='2018-10-01T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2018-10-01T00:00:00+00:00'
+[2026-12-07T17:43:41.759+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-12-07T17:43:41.770+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-12-07T17:43:41.771+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/***/scripts && python log_pipeline_metrics.py --dag-run-id manual__2018-10-01T00:00:00+00:00 --task-id pipeline_success --batch-id orders_2018-10-01 --dq-status PASSED --pipeline-status SUCCEEDED']
+[2026-12-07T17:43:41.781+0000] {subprocess.py:86} INFO - Output:
+[2026-12-07T17:43:42.513+0000] {subprocess.py:93} INFO - Đã ghi pipeline audit log: log_id=786
+[2026-12-07T17:43:42.555+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-12-07T17:43:42.558+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-12-07T17:43:42.584+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=meridian_daily_elt, task_id=log_pipeline_success, run_id=manual__2018-10-01T00:00:00+00:00, execution_date=20181001T000000, start_date=20261207T174341, end_date=20261207T174342

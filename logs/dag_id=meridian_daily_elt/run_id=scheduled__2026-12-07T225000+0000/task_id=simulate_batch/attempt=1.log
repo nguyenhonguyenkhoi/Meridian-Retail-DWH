@@ -1,0 +1,21 @@
+[2026-12-09T07:07:21.933+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-12-09T07:07:21.983+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: meridian_daily_elt.simulate_batch scheduled__2026-12-07T22:50:00+00:00 [queued]>
+[2026-12-09T07:07:21.999+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: meridian_daily_elt.simulate_batch scheduled__2026-12-07T22:50:00+00:00 [queued]>
+[2026-12-09T07:07:22.001+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 3
+[2026-12-09T07:07:22.018+0000] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): simulate_batch> on 2026-12-07 22:50:00+00:00
+[2026-12-09T07:07:22.024+0000] {standard_task_runner.py:64} INFO - Started process 174 to run task
+[2026-12-09T07:07:22.028+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'meridian_daily_elt', 'simulate_batch', 'scheduled__2026-12-07T22:50:00+00:00', '--job-id', '51', '--raw', '--subdir', 'DAGS_FOLDER/meridian_daily_elt_dag.py', '--cfg-path', '/tmp/tmp6ms3n668']
+[2026-12-09T07:07:22.032+0000] {standard_task_runner.py:91} INFO - Job 51: Subtask simulate_batch
+[2026-12-09T07:07:22.105+0000] {task_command.py:426} INFO - Running <TaskInstance: meridian_daily_elt.simulate_batch scheduled__2026-12-07T22:50:00+00:00 [running]> on host eb467a162bc1
+[2026-12-09T07:07:22.309+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='meridian_retail' AIRFLOW_CTX_DAG_ID='meridian_daily_elt' AIRFLOW_CTX_TASK_ID='simulate_batch' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T22:50:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-12-07T22:50:00+00:00'
+[2026-12-09T07:07:22.310+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-12-09T07:07:22.340+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-12-09T07:07:22.342+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/***/scripts && python simulate_daily_orders.py --start-date 2026-12-07 --end-date 2026-12-07']
+[2026-12-09T07:07:22.351+0000] {subprocess.py:86} INFO - Output:
+[2026-12-09T07:07:23.484+0000] {subprocess.py:93} INFO - Batch orders_2026-12-07: orders=0, order_items=0, order_payments=0, order_reviews=0
+[2026-12-09T07:07:23.526+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-12-09T07:07:23.527+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-12-09T07:07:23.748+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=meridian_daily_elt, task_id=simulate_batch, run_id=scheduled__2026-12-07T22:50:00+00:00, execution_date=20261207T225000, start_date=20261209T070721, end_date=20261209T070723
+[2026-12-09T07:07:23.778+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2026-12-09T07:07:23.805+0000] {taskinstance.py:3503} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-09T07:07:23.807+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

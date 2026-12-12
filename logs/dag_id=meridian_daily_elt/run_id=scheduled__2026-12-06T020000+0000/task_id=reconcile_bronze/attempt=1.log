@@ -1,0 +1,28 @@
+[2026-12-07T17:52:19.744+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-12-07T17:52:19.775+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: meridian_daily_elt.reconcile_bronze scheduled__2026-12-06T02:00:00+00:00 [queued]>
+[2026-12-07T17:52:19.781+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: meridian_daily_elt.reconcile_bronze scheduled__2026-12-06T02:00:00+00:00 [queued]>
+[2026-12-07T17:52:19.782+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 3
+[2026-12-07T17:52:19.793+0000] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): reconcile_bronze> on 2026-12-06 02:00:00+00:00
+[2026-12-07T17:52:19.797+0000] {standard_task_runner.py:64} INFO - Started process 1249 to run task
+[2026-12-07T17:52:19.799+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'meridian_daily_elt', 'reconcile_bronze', 'scheduled__2026-12-06T02:00:00+00:00', '--job-id', '15', '--raw', '--subdir', 'DAGS_FOLDER/meridian_daily_elt_dag.py', '--cfg-path', '/tmp/tmpo7rqsjze']
+[2026-12-07T17:52:19.801+0000] {standard_task_runner.py:91} INFO - Job 15: Subtask reconcile_bronze
+[2026-12-07T17:52:19.842+0000] {task_command.py:426} INFO - Running <TaskInstance: meridian_daily_elt.reconcile_bronze scheduled__2026-12-06T02:00:00+00:00 [running]> on host ca527bcf1ef1
+[2026-12-07T17:52:20.023+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='meridian_retail' AIRFLOW_CTX_DAG_ID='meridian_daily_elt' AIRFLOW_CTX_TASK_ID='reconcile_bronze' AIRFLOW_CTX_EXECUTION_DATE='2026-12-06T02:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-12-06T02:00:00+00:00'
+[2026-12-07T17:52:20.024+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-12-07T17:52:20.032+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-12-07T17:52:20.033+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/***/scripts && python reconciliation.py --start-date 2026-12-06 --end-date 2026-12-06 --log-audit']
+[2026-12-07T17:52:20.042+0000] {subprocess.py:86} INFO - Output:
+[2026-12-07T17:52:21.015+0000] {subprocess.py:93} INFO - 
+[2026-12-07T17:52:21.016+0000] {subprocess.py:93} INFO - Batch: orders_2026-12-06
+[2026-12-07T17:52:21.018+0000] {subprocess.py:93} INFO - orders: source=0, bronze=0, PASSED
+[2026-12-07T17:52:21.019+0000] {subprocess.py:93} INFO - order_items: source=0, bronze=0, PASSED
+[2026-12-07T17:52:21.021+0000] {subprocess.py:93} INFO - order_payments: source=0, bronze=0, PASSED
+[2026-12-07T17:52:21.022+0000] {subprocess.py:93} INFO - order_reviews: source=0, bronze=0, PASSED
+[2026-12-07T17:52:21.023+0000] {subprocess.py:93} INFO - 
+[2026-12-07T17:52:21.024+0000] {subprocess.py:93} INFO - Overall: PASS
+[2026-12-07T17:52:21.059+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-12-07T17:52:21.060+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-12-07T17:52:21.086+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=meridian_daily_elt, task_id=reconcile_bronze, run_id=scheduled__2026-12-06T02:00:00+00:00, execution_date=20261206T020000, start_date=20261207T175219, end_date=20261207T175221
+[2026-12-07T17:52:21.138+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2026-12-07T17:52:21.163+0000] {taskinstance.py:3503} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-07T17:52:21.165+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

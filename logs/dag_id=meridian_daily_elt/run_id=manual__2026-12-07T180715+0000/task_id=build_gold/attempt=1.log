@@ -1,0 +1,136 @@
+[2026-12-07T18:17:45.219+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-12-07T18:17:45.245+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: meridian_daily_elt.build_gold manual__2026-12-07T18:07:15+00:00 [queued]>
+[2026-12-07T18:17:45.252+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: meridian_daily_elt.build_gold manual__2026-12-07T18:07:15+00:00 [queued]>
+[2026-12-07T18:17:45.253+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 3
+[2026-12-07T18:17:45.264+0000] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): build_gold> on 2026-12-07 18:07:15+00:00
+[2026-12-07T18:17:45.267+0000] {standard_task_runner.py:64} INFO - Started process 1673 to run task
+[2026-12-07T18:17:45.269+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'meridian_daily_elt', 'build_gold', 'manual__2026-12-07T18:07:15+00:00', '--job-id', '32', '--raw', '--subdir', 'DAGS_FOLDER/meridian_daily_elt_dag.py', '--cfg-path', '/tmp/tmpux7k0umm']
+[2026-12-07T18:17:45.271+0000] {standard_task_runner.py:91} INFO - Job 32: Subtask build_gold
+[2026-12-07T18:17:45.313+0000] {task_command.py:426} INFO - Running <TaskInstance: meridian_daily_elt.build_gold manual__2026-12-07T18:07:15+00:00 [running]> on host ca527bcf1ef1
+[2026-12-07T18:17:45.517+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='meridian_retail' AIRFLOW_CTX_DAG_ID='meridian_daily_elt' AIRFLOW_CTX_TASK_ID='build_gold' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T18:07:15+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T18:07:15+00:00'
+[2026-12-07T18:17:45.519+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-12-07T18:17:45.528+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-12-07T18:17:45.529+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/***/dbt_project && dbt build --select dim_customers dim_sellers dim_products fct_orders fct_order_items mart_sales_performance mart_delivery_sla --profiles-dir . --project-dir .']
+[2026-12-07T18:17:45.539+0000] {subprocess.py:86} INFO - Output:
+[2026-12-07T18:17:47.193+0000] {subprocess.py:93} INFO - [0m18:17:47  Running with dbt=1.12.6
+[2026-12-07T18:17:47.402+0000] {subprocess.py:93} INFO - [0m18:17:47  Registered adapter: postgres=1.11.0
+[2026-12-07T18:17:48.242+0000] {subprocess.py:93} INFO - [0m18:17:48  Found 19 models, 3 snapshots, 87 data tests, 9 sources, 482 macros
+[2026-12-07T18:17:48.252+0000] {subprocess.py:93} INFO - [0m18:17:48
+[2026-12-07T18:17:48.253+0000] {subprocess.py:93} INFO - [0m18:17:48  Concurrency: 4 threads (target='dev')
+[2026-12-07T18:17:48.254+0000] {subprocess.py:93} INFO - [0m18:17:48
+[2026-12-07T18:17:48.473+0000] {subprocess.py:93} INFO - [0m18:17:48  1 of 52 START sql table model silver.dim_customers ............................. [RUN]
+[2026-12-07T18:17:48.474+0000] {subprocess.py:93} INFO - [0m18:17:48  2 of 52 START sql table model silver.dim_products .............................. [RUN]
+[2026-12-07T18:17:48.475+0000] {subprocess.py:93} INFO - [0m18:17:48  3 of 52 START sql table model silver.dim_sellers ............................... [RUN]
+[2026-12-07T18:17:48.812+0000] {subprocess.py:93} INFO - [0m18:17:48  3 of 52 OK created sql table model silver.dim_sellers .......................... [[32mSELECT 3095[0m in 0.33s]
+[2026-12-07T18:17:48.827+0000] {subprocess.py:93} INFO - [0m18:17:48  4 of 52 START test not_null_dim_sellers_seller_id .............................. [RUN]
+[2026-12-07T18:17:48.829+0000] {subprocess.py:93} INFO - [0m18:17:48  5 of 52 START test not_null_dim_sellers_seller_key ............................. [RUN]
+[2026-12-07T18:17:48.981+0000] {subprocess.py:93} INFO - [0m18:17:48  5 of 52 PASS not_null_dim_sellers_seller_key ................................... [[32mPASS[0m in 0.15s]
+[2026-12-07T18:17:48.989+0000] {subprocess.py:93} INFO - [0m18:17:48  6 of 52 START test unique_dim_sellers_seller_id ................................ [RUN]
+[2026-12-07T18:17:48.991+0000] {subprocess.py:93} INFO - [0m18:17:48  4 of 52 PASS not_null_dim_sellers_seller_id .................................... [[32mPASS[0m in 0.16s]
+[2026-12-07T18:17:49.007+0000] {subprocess.py:93} INFO - [0m18:17:49  7 of 52 START test unique_dim_sellers_seller_key ............................... [RUN]
+[2026-12-07T18:17:49.018+0000] {subprocess.py:93} INFO - [0m18:17:49  2 of 52 OK created sql table model silver.dim_products ......................... [[32mSELECT 32951[0m in 0.54s]
+[2026-12-07T18:17:49.035+0000] {subprocess.py:93} INFO - [0m18:17:49  8 of 52 START test not_null_dim_products_product_id ............................ [RUN]
+[2026-12-07T18:17:49.117+0000] {subprocess.py:93} INFO - [0m18:17:49  6 of 52 PASS unique_dim_sellers_seller_id ...................................... [[32mPASS[0m in 0.12s]
+[2026-12-07T18:17:49.123+0000] {subprocess.py:93} INFO - [0m18:17:49  9 of 52 START test not_null_dim_products_product_key ........................... [RUN]
+[2026-12-07T18:17:49.149+0000] {subprocess.py:93} INFO - [0m18:17:49  7 of 52 PASS unique_dim_sellers_seller_key ..................................... [[32mPASS[0m in 0.14s]
+[2026-12-07T18:17:49.154+0000] {subprocess.py:93} INFO - [0m18:17:49  8 of 52 PASS not_null_dim_products_product_id .................................. [[32mPASS[0m in 0.12s]
+[2026-12-07T18:17:49.162+0000] {subprocess.py:93} INFO - [0m18:17:49  10 of 52 START test unique_dim_products_product_id ............................. [RUN]
+[2026-12-07T18:17:49.166+0000] {subprocess.py:93} INFO - [0m18:17:49  11 of 52 START test unique_dim_products_product_key ............................ [RUN]
+[2026-12-07T18:17:49.264+0000] {subprocess.py:93} INFO - [0m18:17:49  9 of 52 PASS not_null_dim_products_product_key ................................. [[32mPASS[0m in 0.14s]
+[2026-12-07T18:17:49.313+0000] {subprocess.py:93} INFO - [0m18:17:49  10 of 52 PASS unique_dim_products_product_id ................................... [[32mPASS[0m in 0.15s]
+[2026-12-07T18:17:49.321+0000] {subprocess.py:93} INFO - [0m18:17:49  11 of 52 PASS unique_dim_products_product_key .................................. [[32mPASS[0m in 0.15s]
+[2026-12-07T18:17:49.420+0000] {subprocess.py:93} INFO - [0m18:17:49  1 of 52 OK created sql table model silver.dim_customers ........................ [[32mSELECT 96096[0m in 0.94s]
+[2026-12-07T18:17:49.425+0000] {subprocess.py:93} INFO - [0m18:17:49  12 of 52 START test not_null_dim_customers_customer_key ........................ [RUN]
+[2026-12-07T18:17:49.427+0000] {subprocess.py:93} INFO - [0m18:17:49  13 of 52 START test not_null_dim_customers_customer_unique_id .................. [RUN]
+[2026-12-07T18:17:49.428+0000] {subprocess.py:93} INFO - [0m18:17:49  14 of 52 START test unique_dim_customers_customer_key .......................... [RUN]
+[2026-12-07T18:17:49.429+0000] {subprocess.py:93} INFO - [0m18:17:49  15 of 52 START test unique_dim_customers_customer_unique_id .................... [RUN]
+[2026-12-07T18:17:49.589+0000] {subprocess.py:93} INFO - [0m18:17:49  13 of 52 PASS not_null_dim_customers_customer_unique_id ........................ [[32mPASS[0m in 0.16s]
+[2026-12-07T18:17:49.592+0000] {subprocess.py:93} INFO - [0m18:17:49  12 of 52 PASS not_null_dim_customers_customer_key .............................. [[32mPASS[0m in 0.16s]
+[2026-12-07T18:17:49.622+0000] {subprocess.py:93} INFO - [0m18:17:49  14 of 52 PASS unique_dim_customers_customer_key ................................ [[32mPASS[0m in 0.19s]
+[2026-12-07T18:17:49.623+0000] {subprocess.py:93} INFO - [0m18:17:49  15 of 52 PASS unique_dim_customers_customer_unique_id .......................... [[32mPASS[0m in 0.19s]
+[2026-12-07T18:17:49.632+0000] {subprocess.py:93} INFO - [0m18:17:49  16 of 52 START sql table model silver.fct_order_items .......................... [RUN]
+[2026-12-07T18:17:49.633+0000] {subprocess.py:93} INFO - [0m18:17:49  17 of 52 START sql table model silver.fct_orders ............................... [RUN]
+[2026-12-07T18:17:57.174+0000] {subprocess.py:93} INFO - [0m18:17:57  17 of 52 OK created sql table model silver.fct_orders .......................... [[32mSELECT 99441[0m in 7.54s]
+[2026-12-07T18:17:57.180+0000] {subprocess.py:93} INFO - [0m18:17:57  18 of 52 START test assert_valid_delivery_timestamps ........................... [RUN]
+[2026-12-07T18:17:57.181+0000] {subprocess.py:93} INFO - [0m18:17:57  19 of 52 START test not_null_fct_orders_customer_key ........................... [RUN]
+[2026-12-07T18:17:57.183+0000] {subprocess.py:93} INFO - [0m18:17:57  20 of 52 START test not_null_fct_orders_date_key ............................... [RUN]
+[2026-12-07T18:17:57.345+0000] {subprocess.py:93} INFO - [0m18:17:57  19 of 52 PASS not_null_fct_orders_customer_key ................................. [[32mPASS[0m in 0.16s]
+[2026-12-07T18:17:57.348+0000] {subprocess.py:93} INFO - [0m18:17:57  20 of 52 PASS not_null_fct_orders_date_key ..................................... [[32mPASS[0m in 0.16s]
+[2026-12-07T18:17:57.359+0000] {subprocess.py:93} INFO - [0m18:17:57  18 of 52 PASS assert_valid_delivery_timestamps ................................. [[32mPASS[0m in 0.17s]
+[2026-12-07T18:17:57.369+0000] {subprocess.py:93} INFO - [0m18:17:57  21 of 52 START test not_null_fct_orders_order_id ............................... [RUN]
+[2026-12-07T18:17:57.371+0000] {subprocess.py:93} INFO - [0m18:17:57  22 of 52 START test not_null_fct_orders_order_key .............................. [RUN]
+[2026-12-07T18:17:57.378+0000] {subprocess.py:93} INFO - [0m18:17:57  23 of 52 START test relationships_fct_orders_customer_key__customer_key__ref_dim_customers_  [RUN]
+[2026-12-07T18:17:57.597+0000] {subprocess.py:93} INFO - [0m18:17:57  22 of 52 PASS not_null_fct_orders_order_key .................................... [[32mPASS[0m in 0.22s]
+[2026-12-07T18:17:57.600+0000] {subprocess.py:93} INFO - [0m18:17:57  21 of 52 PASS not_null_fct_orders_order_id ..................................... [[32mPASS[0m in 0.23s]
+[2026-12-07T18:17:57.616+0000] {subprocess.py:93} INFO - [0m18:17:57  24 of 52 START test relationships_fct_orders_date_key__date_key__ref_dim_date_ . [RUN]
+[2026-12-07T18:17:57.620+0000] {subprocess.py:93} INFO - [0m18:17:57  25 of 52 START test unique_fct_orders_order_id ................................. [RUN]
+[2026-12-07T18:17:57.748+0000] {subprocess.py:93} INFO - [0m18:17:57  23 of 52 PASS relationships_fct_orders_customer_key__customer_key__ref_dim_customers_  [[32mPASS[0m in 0.36s]
+[2026-12-07T18:17:57.764+0000] {subprocess.py:93} INFO - [0m18:17:57  26 of 52 START test unique_fct_orders_order_key ................................ [RUN]
+[2026-12-07T18:17:57.883+0000] {subprocess.py:93} INFO - [0m18:17:57  24 of 52 PASS relationships_fct_orders_date_key__date_key__ref_dim_date_ ....... [[32mPASS[0m in 0.26s]
+[2026-12-07T18:17:57.918+0000] {subprocess.py:93} INFO - [0m18:17:57  25 of 52 PASS unique_fct_orders_order_id ....................................... [[32mPASS[0m in 0.29s]
+[2026-12-07T18:17:57.955+0000] {subprocess.py:93} INFO - [0m18:17:57  26 of 52 PASS unique_fct_orders_order_key ...................................... [[32mPASS[0m in 0.19s]
+[2026-12-07T18:17:57.961+0000] {subprocess.py:93} INFO - [0m18:17:57  27 of 52 START sql table model silver.mart_delivery_sla ........................ [RUN]
+[2026-12-07T18:17:58.503+0000] {subprocess.py:93} INFO - [0m18:17:58  16 of 52 OK created sql table model silver.fct_order_items ..................... [[32mSELECT 112650[0m in 8.87s]
+[2026-12-07T18:17:58.511+0000] {subprocess.py:93} INFO - [0m18:17:58  28 of 52 START test assert_fact_dimension_integrity ............................ [RUN]
+[2026-12-07T18:17:58.512+0000] {subprocess.py:93} INFO - [0m18:17:58  29 of 52 START test assert_positive_order_values ............................... [RUN]
+[2026-12-07T18:17:58.514+0000] {subprocess.py:93} INFO - [0m18:17:58  30 of 52 START test not_null_fct_order_items_customer_key ...................... [RUN]
+[2026-12-07T18:17:58.704+0000] {subprocess.py:93} INFO - [0m18:17:58  28 of 52 PASS assert_fact_dimension_integrity .................................. [[32mPASS[0m in 0.19s]
+[2026-12-07T18:17:58.716+0000] {subprocess.py:93} INFO - [0m18:17:58  30 of 52 PASS not_null_fct_order_items_customer_key ............................ [[32mPASS[0m in 0.20s]
+[2026-12-07T18:17:58.721+0000] {subprocess.py:93} INFO - [0m18:17:58  29 of 52 PASS assert_positive_order_values ..................................... [[32mPASS[0m in 0.20s]
+[2026-12-07T18:17:58.726+0000] {subprocess.py:93} INFO - [0m18:17:58  31 of 52 START test not_null_fct_order_items_date_key .......................... [RUN]
+[2026-12-07T18:17:58.735+0000] {subprocess.py:93} INFO - [0m18:17:58  32 of 52 START test not_null_fct_order_items_order_item_key .................... [RUN]
+[2026-12-07T18:17:58.739+0000] {subprocess.py:93} INFO - [0m18:17:58  33 of 52 START test not_null_fct_order_items_order_key ......................... [RUN]
+[2026-12-07T18:17:58.918+0000] {subprocess.py:93} INFO - [0m18:17:58  32 of 52 PASS not_null_fct_order_items_order_item_key .......................... [[32mPASS[0m in 0.18s]
+[2026-12-07T18:17:58.938+0000] {subprocess.py:93} INFO - [0m18:17:58  33 of 52 PASS not_null_fct_order_items_order_key ............................... [[32mPASS[0m in 0.18s]
+[2026-12-07T18:17:58.941+0000] {subprocess.py:93} INFO - [0m18:17:58  34 of 52 START test not_null_fct_order_items_product_key ....................... [RUN]
+[2026-12-07T18:17:58.947+0000] {subprocess.py:93} INFO - [0m18:17:58  31 of 52 PASS not_null_fct_order_items_date_key ................................ [[32mPASS[0m in 0.22s]
+[2026-12-07T18:17:58.958+0000] {subprocess.py:93} INFO - [0m18:17:58  35 of 52 START test not_null_fct_order_items_seller_key ........................ [RUN]
+[2026-12-07T18:17:58.978+0000] {subprocess.py:93} INFO - [0m18:17:58  36 of 52 START test relationships_fct_order_items_customer_key__customer_key__ref_dim_customers_  [RUN]
+[2026-12-07T18:17:59.198+0000] {subprocess.py:93} INFO - [0m18:17:59  35 of 52 PASS not_null_fct_order_items_seller_key .............................. [[32mPASS[0m in 0.22s]
+[2026-12-07T18:17:59.202+0000] {subprocess.py:93} INFO - [0m18:17:59  34 of 52 PASS not_null_fct_order_items_product_key ............................. [[32mPASS[0m in 0.25s]
+[2026-12-07T18:17:59.217+0000] {subprocess.py:93} INFO - [0m18:17:59  37 of 52 START test relationships_fct_order_items_date_key__date_key__ref_dim_date_  [RUN]
+[2026-12-07T18:17:59.219+0000] {subprocess.py:93} INFO - [0m18:17:59  38 of 52 START test relationships_fct_order_items_product_key__product_key__ref_dim_products_  [RUN]
+[2026-12-07T18:17:59.420+0000] {subprocess.py:93} INFO - [0m18:17:59  36 of 52 PASS relationships_fct_order_items_customer_key__customer_key__ref_dim_customers_  [[32mPASS[0m in 0.44s]
+[2026-12-07T18:17:59.446+0000] {subprocess.py:93} INFO - [0m18:17:59  39 of 52 START test relationships_fct_order_items_seller_key__seller_key__ref_dim_sellers_  [RUN]
+[2026-12-07T18:17:59.503+0000] {subprocess.py:93} INFO - [0m18:17:59  38 of 52 PASS relationships_fct_order_items_product_key__product_key__ref_dim_products_  [[32mPASS[0m in 0.28s]
+[2026-12-07T18:17:59.506+0000] {subprocess.py:93} INFO - [0m18:17:59  37 of 52 PASS relationships_fct_order_items_date_key__date_key__ref_dim_date_ .. [[32mPASS[0m in 0.28s]
+[2026-12-07T18:17:59.524+0000] {subprocess.py:93} INFO - [0m18:17:59  40 of 52 START test unique_fct_order_items_order_item_key ...................... [RUN]
+[2026-12-07T18:17:59.845+0000] {subprocess.py:93} INFO - [0m18:17:59  39 of 52 PASS relationships_fct_order_items_seller_key__seller_key__ref_dim_sellers_  [[32mPASS[0m in 0.40s]
+[2026-12-07T18:17:59.931+0000] {subprocess.py:93} INFO - [0m18:17:59  40 of 52 PASS unique_fct_order_items_order_item_key ............................ [[32mPASS[0m in 0.40s]
+[2026-12-07T18:17:59.943+0000] {subprocess.py:93} INFO - [0m18:17:59  41 of 52 START sql table model silver.mart_sales_performance ................... [RUN]
+[2026-12-07T18:18:00.556+0000] {subprocess.py:93} INFO - [0m18:18:00  27 of 52 OK created sql table model silver.mart_delivery_sla ................... [[32mSELECT 99441[0m in 2.59s]
+[2026-12-07T18:18:00.567+0000] {subprocess.py:93} INFO - [0m18:18:00  42 of 52 START test accepted_values_mart_delivery_sla_delivery_status__On_time__Late__Not_delivered__Unknown  [RUN]
+[2026-12-07T18:18:00.569+0000] {subprocess.py:93} INFO - [0m18:18:00  43 of 52 START test not_null_mart_delivery_sla_delivery_status ................. [RUN]
+[2026-12-07T18:18:00.572+0000] {subprocess.py:93} INFO - [0m18:18:00  44 of 52 START test not_null_mart_delivery_sla_order_id ........................ [RUN]
+[2026-12-07T18:18:00.806+0000] {subprocess.py:93} INFO - [0m18:18:00  44 of 52 PASS not_null_mart_delivery_sla_order_id .............................. [[32mPASS[0m in 0.23s]
+[2026-12-07T18:18:00.819+0000] {subprocess.py:93} INFO - [0m18:18:00  43 of 52 PASS not_null_mart_delivery_sla_delivery_status ....................... [[32mPASS[0m in 0.24s]
+[2026-12-07T18:18:00.830+0000] {subprocess.py:93} INFO - [0m18:18:00  45 of 52 START test not_null_mart_delivery_sla_order_key ....................... [RUN]
+[2026-12-07T18:18:00.833+0000] {subprocess.py:93} INFO - [0m18:18:00  42 of 52 PASS accepted_values_mart_delivery_sla_delivery_status__On_time__Late__Not_delivered__Unknown  [[32mPASS[0m in 0.26s]
+[2026-12-07T18:18:00.843+0000] {subprocess.py:93} INFO - [0m18:18:00  46 of 52 START test unique_mart_delivery_sla_order_id .......................... [RUN]
+[2026-12-07T18:18:00.862+0000] {subprocess.py:93} INFO - [0m18:18:00  47 of 52 START test unique_mart_delivery_sla_order_key ......................... [RUN]
+[2026-12-07T18:18:01.047+0000] {subprocess.py:93} INFO - [0m18:18:01  45 of 52 PASS not_null_mart_delivery_sla_order_key ............................. [[32mPASS[0m in 0.21s]
+[2026-12-07T18:18:01.114+0000] {subprocess.py:93} INFO - [0m18:18:01  46 of 52 PASS unique_mart_delivery_sla_order_id ................................ [[32mPASS[0m in 0.27s]
+[2026-12-07T18:18:01.220+0000] {subprocess.py:93} INFO - [0m18:18:01  47 of 52 PASS unique_mart_delivery_sla_order_key ............................... [[32mPASS[0m in 0.35s]
+[2026-12-07T18:18:01.409+0000] {subprocess.py:93} INFO - [0m18:18:01  41 of 52 OK created sql table model silver.mart_sales_performance .............. [[32mSELECT 24902[0m in 1.46s]
+[2026-12-07T18:18:01.419+0000] {subprocess.py:93} INFO - [0m18:18:01  48 of 52 START test not_null_mart_sales_performance_gross_revenue .............. [RUN]
+[2026-12-07T18:18:01.421+0000] {subprocess.py:93} INFO - [0m18:18:01  49 of 52 START test not_null_mart_sales_performance_order_count ................ [RUN]
+[2026-12-07T18:18:01.423+0000] {subprocess.py:93} INFO - [0m18:18:01  50 of 52 START test not_null_mart_sales_performance_product_category ........... [RUN]
+[2026-12-07T18:18:01.425+0000] {subprocess.py:93} INFO - [0m18:18:01  51 of 52 START test not_null_mart_sales_performance_seller_id .................. [RUN]
+[2026-12-07T18:18:01.602+0000] {subprocess.py:93} INFO - [0m18:18:01  48 of 52 PASS not_null_mart_sales_performance_gross_revenue .................... [[32mPASS[0m in 0.18s]
+[2026-12-07T18:18:01.604+0000] {subprocess.py:93} INFO - [0m18:18:01  49 of 52 PASS not_null_mart_sales_performance_order_count ...................... [[32mPASS[0m in 0.18s]
+[2026-12-07T18:18:01.616+0000] {subprocess.py:93} INFO - [0m18:18:01  50 of 52 PASS not_null_mart_sales_performance_product_category ................. [[32mPASS[0m in 0.19s]
+[2026-12-07T18:18:01.619+0000] {subprocess.py:93} INFO - [0m18:18:01  51 of 52 PASS not_null_mart_sales_performance_seller_id ........................ [[32mPASS[0m in 0.19s]
+[2026-12-07T18:18:01.629+0000] {subprocess.py:93} INFO - [0m18:18:01  52 of 52 START test not_null_mart_sales_performance_year_month ................. [RUN]
+[2026-12-07T18:18:01.721+0000] {subprocess.py:93} INFO - [0m18:18:01  52 of 52 PASS not_null_mart_sales_performance_year_month ....................... [[32mPASS[0m in 0.09s]
+[2026-12-07T18:18:01.791+0000] {subprocess.py:93} INFO - [0m18:18:01
+[2026-12-07T18:18:01.793+0000] {subprocess.py:93} INFO - [0m18:18:01  Finished running 7 table models, 45 data tests in 0 hours 0 minutes and 13.54 seconds (13.54s).
+[2026-12-07T18:18:01.927+0000] {subprocess.py:93} INFO - [0m18:18:01
+[2026-12-07T18:18:01.929+0000] {subprocess.py:93} INFO - [0m18:18:01  [32mCompleted successfully[0m
+[2026-12-07T18:18:01.930+0000] {subprocess.py:93} INFO - [0m18:18:01
+[2026-12-07T18:18:01.932+0000] {subprocess.py:93} INFO - [0m18:18:01  Done. PASS=52 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=52
+[2026-12-07T18:18:03.603+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-12-07T18:18:03.605+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-12-07T18:18:03.636+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=meridian_daily_elt, task_id=build_gold, run_id=manual__2026-12-07T18:07:15+00:00, execution_date=20261207T180715, start_date=20261207T181745, end_date=20261207T181803
+[2026-12-07T18:18:03.679+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2026-12-07T18:18:03.696+0000] {taskinstance.py:3503} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-07T18:18:03.712+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

@@ -1,0 +1,38 @@
+[2026-12-09T07:26:23.468+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-12-09T07:26:23.537+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: meridian_daily_elt.snapshot_dimensions scheduled__2026-12-07T22:50:00+00:00 [queued]>
+[2026-12-09T07:26:23.549+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: meridian_daily_elt.snapshot_dimensions scheduled__2026-12-07T22:50:00+00:00 [queued]>
+[2026-12-09T07:26:23.550+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 3
+[2026-12-09T07:26:23.692+0000] {taskinstance.py:2330} INFO - Executing <Task(BashOperator): snapshot_dimensions> on 2026-12-07 22:50:00+00:00
+[2026-12-09T07:26:23.703+0000] {standard_task_runner.py:64} INFO - Started process 390 to run task
+[2026-12-09T07:26:23.708+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'meridian_daily_elt', 'snapshot_dimensions', 'scheduled__2026-12-07T22:50:00+00:00', '--job-id', '55', '--raw', '--subdir', 'DAGS_FOLDER/meridian_daily_elt_dag.py', '--cfg-path', '/tmp/tmpcy19uupv']
+[2026-12-09T07:26:23.717+0000] {standard_task_runner.py:91} INFO - Job 55: Subtask snapshot_dimensions
+[2026-12-09T07:26:24.162+0000] {task_command.py:426} INFO - Running <TaskInstance: meridian_daily_elt.snapshot_dimensions scheduled__2026-12-07T22:50:00+00:00 [running]> on host eb467a162bc1
+[2026-12-09T07:26:24.678+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='meridian_retail' AIRFLOW_CTX_DAG_ID='meridian_daily_elt' AIRFLOW_CTX_TASK_ID='snapshot_dimensions' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T22:50:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-12-07T22:50:00+00:00'
+[2026-12-09T07:26:24.681+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-12-09T07:26:24.812+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-12-09T07:26:24.829+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/***/dbt_project && dbt snapshot --select snapshot_customers snapshot_products snapshot_sellers --profiles-dir . --project-dir .']
+[2026-12-09T07:26:24.941+0000] {subprocess.py:86} INFO - Output:
+[2026-12-09T07:26:29.654+0000] {subprocess.py:93} INFO - [0m07:26:29  Running with dbt=1.12.6
+[2026-12-09T07:26:30.275+0000] {subprocess.py:93} INFO - [0m07:26:30  Registered adapter: postgres=1.11.0
+[2026-12-09T07:26:32.899+0000] {subprocess.py:93} INFO - [0m07:26:32  Found 19 models, 3 snapshots, 87 data tests, 9 sources, 482 macros
+[2026-12-09T07:26:32.924+0000] {subprocess.py:93} INFO - [0m07:26:32
+[2026-12-09T07:26:32.926+0000] {subprocess.py:93} INFO - [0m07:26:32  Concurrency: 4 threads (target='dev')
+[2026-12-09T07:26:32.927+0000] {subprocess.py:93} INFO - [0m07:26:32
+[2026-12-09T07:26:34.441+0000] {subprocess.py:93} INFO - [0m07:26:34  1 of 3 START snapshot silver.snapshot_customers ................................ [RUN]
+[2026-12-09T07:26:34.450+0000] {subprocess.py:93} INFO - [0m07:26:34  2 of 3 START snapshot silver.snapshot_products ................................. [RUN]
+[2026-12-09T07:26:34.451+0000] {subprocess.py:93} INFO - [0m07:26:34  3 of 3 START snapshot silver.snapshot_sellers .................................. [RUN]
+[2026-12-09T07:26:36.371+0000] {subprocess.py:93} INFO - [0m07:26:36  3 of 3 OK snapshotted silver.snapshot_sellers .................................. [[32mINSERT 0 0[0m in 1.91s]
+[2026-12-09T07:26:36.380+0000] {subprocess.py:93} INFO - [0m07:26:36  2 of 3 OK snapshotted silver.snapshot_products ................................. [[32mINSERT 0 0[0m in 1.91s]
+[2026-12-09T07:26:37.743+0000] {subprocess.py:93} INFO - [0m07:26:37  1 of 3 OK snapshotted silver.snapshot_customers ................................ [[32mINSERT 0 0[0m in 3.28s]
+[2026-12-09T07:26:37.878+0000] {subprocess.py:93} INFO - [0m07:26:37
+[2026-12-09T07:26:37.880+0000] {subprocess.py:93} INFO - [0m07:26:37  Finished running 3 snapshots in 0 hours 0 minutes and 4.96 seconds (4.96s).
+[2026-12-09T07:26:38.338+0000] {subprocess.py:93} INFO - [0m07:26:38
+[2026-12-09T07:26:38.446+0000] {subprocess.py:93} INFO - [0m07:26:38  [32mCompleted successfully[0m
+[2026-12-09T07:26:38.449+0000] {subprocess.py:93} INFO - [0m07:26:38
+[2026-12-09T07:26:38.454+0000] {subprocess.py:93} INFO - [0m07:26:38  Done. PASS=3 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=3
+[2026-12-09T07:26:41.453+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-12-09T07:26:41.481+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-12-09T07:26:43.599+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=meridian_daily_elt, task_id=snapshot_dimensions, run_id=scheduled__2026-12-07T22:50:00+00:00, execution_date=20261207T225000, start_date=20261209T072623, end_date=20261209T072643
+[2026-12-09T07:26:43.812+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2026-12-09T07:26:43.941+0000] {taskinstance.py:3503} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-09T07:26:44.187+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
